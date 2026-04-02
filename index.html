@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>M-Pesa Payment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✅ Latest IntaSend SDK -->
+  <script src="https://unpkg.com/intasend-inlinejs-sdk@latest/build/intasend-inline.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(135deg, #00b894, #0984e3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 350px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #00b894;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #msg {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Pay with M-Pesa</h2>
+
+  <input id="phone" placeholder="2547XXXXXXXX">
+  <input id="amount" type="number" placeholder="Enter Amount">
+
+  <button onclick="payNow()">Pay Now</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+function payNow() {
+  let phone = document.getElementById("phone").value.trim();
+  let amount = document.getElementById("amount").value.trim();
+
+  if (!phone || !amount) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  // ✅ Fix Kenyan phone format automatically
+  if (phone.startsWith("0")) {
+    phone = "254" + phone.substring(1);
+  }
+
+  document.getElementById("msg").innerText = "Opening payment...";
+
+  const intaSend = new window.IntaSend({
+    publicAPIKey: "ISPubKey_live_7925dd2f-cee4-40d9-8307-7c86a4167282",
+    live: true
+  });
+
+  // ✅ CORRECT METHOD (FINAL)
+  intaSend.run({
+    amount: amount,
+    currency: "KES",
+    phone_number: phone,
+    email: "test@test.com",
+    first_name: "Alicia",
+    last_name: "User",
+    narrative: "Payment Test"
+  });
+}
+</script>
+
+</body>
+</html>
